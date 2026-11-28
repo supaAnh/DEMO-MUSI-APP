@@ -1,11 +1,12 @@
 # Nhật ký thay đổi Musirist Backend
 
-## Chưa phát hành — sau commit `b6eb6e9 fix demo: 'cải thiện tìm kiếm username'` (2026-11-28)
+## Chưa phát hành — sau commit `3800861 Fix: đề xuất nhạc liên tục và quản lý nội dung` (2026-11-28)
 
 ### Đề xuất bài hát và quản lý nội dung
 
 - Thêm API đề xuất bài hát cá nhân dựa trên lịch sử nghe, bài yêu thích, nghệ sĩ theo dõi, độ phổ biến và xu hướng; hỗ trợ loại trừ bài đã phát trong queue hoặc cho phép phát lặp.
 - Thêm API để người tạo xem, chỉnh sửa metadata, album, trạng thái công khai và xóa bài hát của chính họ; làm mới cache thư viện, album, playlist và tìm kiếm liên quan.
+- Trả thêm thời lượng bài hát trong danh sách nội dung của người tạo để hỗ trợ hiển thị và sắp xếp trên giao diện.
 - Khi xóa bài hát, dọn các liên kết playlist/yêu thích, thống kê, lịch sử nghe, bình luận và xóa audio Cloudinary do MUSI quản lý.
 
 ### Username và nhập YouTube

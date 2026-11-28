@@ -96,9 +96,10 @@
 .historyRail[data-has-next="true"],
 .releaseRail[data-has-next="true"],
 .libraryRail[data-has-next="true"] {
-    --rail-fade-width: clamp(48px, calc(var(--horizontal-item-card-width, 180px) * .55), 150px);
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), transparent 100%);
+    --rail-fade-width: clamp(72px, calc(var(--horizontal-item-card-width, 180px) * .78), 220px);
+    --rail-fade-soft-width: clamp(42px, calc(var(--horizontal-item-card-width, 180px) * .42), 120px);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), rgba(0, 0, 0, .72) calc(100% - var(--rail-fade-soft-width)), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), rgba(0, 0, 0, .72) calc(100% - var(--rail-fade-soft-width)), transparent 100%);
 }
 
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {

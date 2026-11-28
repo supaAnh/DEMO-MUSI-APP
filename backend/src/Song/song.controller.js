@@ -458,7 +458,7 @@ exports.getCreatorContent = async (req, res) => {
     try {
         const songs = await Song.findAll({
             where: { uploader_id: req.user.id },
-            attributes: ['id', 'title', 'artist', 'cover', 'album_id', 'is_public', 'total_views', 'createdAt', 'source_provider', 'source_video_id'],
+            attributes: ['id', 'title', 'artist', 'cover', 'album_id', 'is_public', 'total_views', 'duration_seconds', 'createdAt', 'source_provider', 'source_video_id'],
             include: [{ model: Album, as: 'album', attributes: ['id', 'title'], required: false }],
             order: [['createdAt', 'DESC']]
         });

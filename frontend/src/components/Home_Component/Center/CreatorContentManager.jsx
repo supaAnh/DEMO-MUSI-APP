@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ChevronUp, EllipsisVertical, Globe2, ImagePlus, ListChevronsUpDown, LockKeyhole, Music2, Plus, Trash2, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp, Clock3, EllipsisVertical, Globe2, ListChevronsUpDown, LockKeyhole, Music2, Plus, Trash2, X } from 'lucide-react';
 import { getMyAlbums } from '../../../api/album';
 import { deleteCreatorSong, getCreatorSongs, updateCreatorSong } from '../../../api/song';
 import { uploadImageWithSignature } from '../../../api/cloudinaryService';
@@ -7,6 +7,16 @@ import { usePreferences } from '../../../context/PreferencesContext';
 import styles from './CreatorContentManager.module.css';
 
 const errorMessage = (error, fallback) => error.response?.data?.message || error.message || fallback;
+const formatDuration = value => {
+    const duration = Number(value);
+    if (!Number.isFinite(duration) || duration <= 0) return '—';
+    const totalSeconds = Math.floor(duration);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = String(totalSeconds % 60).padStart(2, '0');
+    return minutes >= 60
+        ? `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}:${seconds}`
+        : `${minutes}:${seconds}`;
+};
 
 const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onContentChanged, refreshKey = 0, isMobileLayout = false }) => {
     const { t } = usePreferences();
@@ -22,6 +32,7 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
     const [songCoverFile, setSongCoverFile] = useState(null);
     const [songForm, setSongForm] = useState({ title: '', artist: '', albumId: '', isPublic: true });
     const [visibleSongCount, setVisibleSongCount] = useState(4);
+    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
     const loadContent = useCallback(async () => {
         setLoading(true);
@@ -124,6 +135,43 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
     };
 
     const albumTitle = song => song.album?.title || albums.find(album => album.id === song.album_id)?.title || t('Chưa xếp album');
+    const sortedSongs = useMemo(() => {
+        if (!sortConfig.key) return songs;
+        const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+        const valueFor = (song, key) => {
+            if (key === 'title') return song.title || '';
+            if (key === 'album') return albumTitle(song);
+            const duration = Number(song.duration_seconds ?? song.durationSeconds);
+            return Number.isFinite(duration) && duration > 0 ? duration : null;
+        };
+        const direction = sortConfig.direction === 'desc' ? -1 : 1;
+        return [...songs].sort((left, right) => {
+            const leftValue = valueFor(left, sortConfig.key);
+            const rightValue = valueFor(right, sortConfig.key);
+            if (leftValue === null) return rightValue === null ? 0 : 1;
+            if (rightValue === null) return -1;
+            const comparison = typeof leftValue === 'number' && typeof rightValue === 'number'
+                ? leftValue - rightValue
+                : collator.compare(String(leftValue), String(rightValue));
+            return comparison * direction;
+        });
+    }, [albums, songs, sortConfig, t]);
+
+    const toggleSort = key => setSortConfig(current => current.key === key
+        ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
+        : { key, direction: 'asc' });
+
+    const sortIndicator = key => sortConfig.key !== key
+        ? null
+        : sortConfig.direction === 'asc'
+            ? <ChevronUp size={14} aria-hidden="true" />
+            : <ChevronDown size={14} aria-hidden="true" />;
+
+    const sortableHeader = (key, label, accessibleLabel, iconOnly = false) => <div className={styles.headerCell} role="columnheader" aria-sort={sortConfig.key === key ? (sortConfig.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+        <button type="button" className={styles.sortHeader} data-active={sortConfig.key === key} aria-label={accessibleLabel} title={accessibleLabel} onClick={() => toggleSort(key)}>
+            {iconOnly ? label : <span>{label}</span>}{sortIndicator(key)}
+        </button>
+    </div>;
 
     return <section className={styles.manager} aria-labelledby="creator-content-title">
         <header className={styles.header}>
@@ -132,15 +180,31 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
         </header>
 
         {error && <p className={styles.error} role="alert">{error}</p>}
-        {loading ? <p className={styles.emptyState} role="status">{t('Đang tải nội dung...')}</p> : songs.length ? <div className={styles.list}>{(isMobileLayout ? songs.slice(0, visibleSongCount) : songs).map((song, index) => {
+        {loading ? <p className={styles.emptyState} role="status">{t('Đang tải nội dung...')}</p> : songs.length ? <div className={styles.list} role="table" aria-label={t('Bài hát đã đăng tải')}>
+            <div className={styles.columnHeader} role="row">
+                <span className={styles.indexCell} role="columnheader">#</span>
+                {sortableHeader('title', t('Tiêu đề'), t('Sắp xếp theo tiêu đề'))}
+                {sortableHeader('album', t('Album'), t('Sắp xếp theo album'))}
+                {sortableHeader('duration', <Clock3 size={16} aria-hidden="true" />, t('Sắp xếp theo thời lượng'), true)}
+                <span className={styles.emptyHeader} role="columnheader" aria-label={t('Quyền riêng tư')} />
+                <span className={styles.emptyHeader} role="columnheader" aria-hidden="true" />
+            </div>
+            {(isMobileLayout ? sortedSongs.slice(0, visibleSongCount) : sortedSongs).map((song, index) => {
             const isPublic = song.isPublic ?? (song.is_public !== false);
-            return <article className={styles.row} key={song.id}>
-                {song.cover ? <img className={styles.cover} src={song.cover} alt="" loading="lazy" /> : <span className={styles.coverPlaceholder}><Music2 size={20} aria-hidden="true" /></span>}
-                <button type="button" className={styles.itemCopy} onClick={() => onPlaySong?.(song, 'creator-content', songs, index)}>
+            return <article className={styles.row} role="row" key={song.id}>
+                <span className={styles.indexCell} role="cell">{String(index + 1).padStart(2, '0')}</span>
+                <div className={styles.trackCell} role="cell">
+                    <button type="button" className={styles.coverButton} aria-label={`${t('Phát')}: ${song.title || t('Chưa đặt tên')}`} onClick={() => onPlaySong?.(song, 'creator-content', sortedSongs, index)}>
+                        {song.cover ? <img className={styles.cover} src={song.cover} alt="" loading="lazy" /> : <span className={styles.coverPlaceholder}><Music2 size={20} aria-hidden="true" /></span>}
+                    </button>
+                    <button type="button" className={styles.itemCopy} onClick={() => onPlaySong?.(song, 'creator-content', sortedSongs, index)}>
                     <strong>{song.title}</strong><small>{song.artist || t('Chưa rõ nghệ sĩ')}<i aria-hidden="true">·</i>{albumTitle(song)}</small>
-                </button>
-                <span className={styles.visibility}>{isPublic ? <Globe2 size={14} aria-hidden="true" /> : <LockKeyhole size={14} aria-hidden="true" />}{isPublic ? t('Công khai') : t('Riêng tư')}</span>
-                <div className={styles.rowActions} data-song-quick-actions>
+                    </button>
+                </div>
+                <span className={styles.albumCell} role="cell">{albumTitle(song)}</span>
+                <span className={styles.durationCell} role="cell">{formatDuration(song.duration_seconds ?? song.durationSeconds)}</span>
+                <span className={styles.visibility} role="cell">{isPublic ? <Globe2 size={14} aria-hidden="true" /> : <LockKeyhole size={14} aria-hidden="true" />}{isPublic ? t('Công khai') : t('Riêng tư')}</span>
+                <div className={styles.rowActions} role="cell" data-song-quick-actions>
                     <button type="button" aria-label={t('Tùy chỉnh bài hát')} title={t('Tùy chỉnh')} aria-haspopup="menu" aria-expanded={songMenuId === song.id} onClick={() => setSongMenuId(current => current === song.id ? null : song.id)}><EllipsisVertical size={18} aria-hidden="true" /></button>
                     {songMenuId === song.id && <div className={styles.songQuickMenu} role="menu" data-song-quick-actions>
                         <button type="button" role="menuitem" onClick={() => { setSongMenuId(null); openEditor(song); }}><Music2 size={16} aria-hidden="true" />{t('Chỉnh sửa')}</button>

@@ -27,7 +27,7 @@
 
 :root {
   --font-main: 'Be Vietnam Pro', sans-serif;
-  --font-weight-horizontal-item-title: 600;
+  --font-weight-horizontal-item-title: 500;
   --font-weight-vertical-item-title: 700;
   --horizontal-item-card-width: 166px;
   --vertical-item-row-height: clamp(68px, 4.6vw, 76px);

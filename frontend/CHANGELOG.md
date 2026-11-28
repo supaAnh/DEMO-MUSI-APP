@@ -1,6 +1,6 @@
 # Nhật ký thay đổi Musirist Frontend
 
-## Chưa phát hành — sau commit `20bc7f8 fix demo: 'cải thiện giao diện và luồng mobile'` (2026-11-28)
+## Chưa phát hành — sau commit `5c968ee Fix: đề xuất nhạc liên tục và quản lý nội dung` (2026-11-28)
 
 Các thay đổi giao diện và tương tác đang chờ đưa lên demo; chưa phải bản phát hành.
 
@@ -19,12 +19,13 @@ Các thay đổi giao diện và tương tác đang chờ đưa lên demo; chưa
 ### Quản lý nội dung người tạo
 
 - Thêm mục bài hát đã đăng tải trong UserInfo, kèm thao tác chỉnh sửa, xóa và đổi trạng thái công khai; bổ sung menu thao tác nhanh cho Playlist/Album trong thư viện.
+- Thêm hàng tiêu đề kiểu Spotify cho danh sách bài hát đã tải lên; có thể sắp xếp theo tiêu đề, album và thời lượng.
 - Thêm kiểm tra username khi chỉnh sửa hồ sơ, hiển thị viền và hướng dẫn màu xanh/đỏ theo trạng thái khả dụng.
 
 ### Upload và đồng bộ thẻ nội dung
 
 - Thay nút mở YouTube bằng ô nhập URL có nút xác nhận và dán nhanh; tự xác nhận link được dán, cho phép chỉnh thông tin bài hát trong popup.
-- Đồng bộ kích thước, khoảng cách và kiểu chữ của các rail thẻ ngang giữa Discovery và UserInfo theo từng breakpoint; giữ bố cục 6,5 thẻ trên desktop và làm fade phần thẻ kế tiếp.
+- Đồng bộ kích thước, khoảng cách và kiểu chữ của các rail thẻ ngang giữa Discovery và UserInfo theo từng breakpoint; giữ bố cục 6,5 thẻ trên desktop, tăng fade ở mép phải và giảm weight tiêu đề thẻ.
 - Chuẩn hóa kiểu danh sách bài hát, vị trí thao tác thẻ và kích thước vùng hiển thị ở các trang liên quan.
 
 ### Rà soát responsive và ổn định giao diện

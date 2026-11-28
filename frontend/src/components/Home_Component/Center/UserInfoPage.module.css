@@ -117,9 +117,10 @@
 .sectionCount { flex: 0 0 auto; color: var(--text-muted); font-size: 11px; font-weight: 600; }
 .libraryGrid { display: flex; gap: 10px; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 1px 1px 8px; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
 .libraryGrid[data-has-next="true"] {
-    --rail-fade-width: clamp(48px, calc(var(--horizontal-item-card-width, 180px) * .55), 150px);
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), transparent 100%);
+    --rail-fade-width: clamp(72px, calc(var(--horizontal-item-card-width, 180px) * .78), 220px);
+    --rail-fade-soft-width: clamp(42px, calc(var(--horizontal-item-card-width, 180px) * .42), 120px);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), rgba(0, 0, 0, .72) calc(100% - var(--rail-fade-soft-width)), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-width)), rgba(0, 0, 0, .72) calc(100% - var(--rail-fade-soft-width)), transparent 100%);
 }
 
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {

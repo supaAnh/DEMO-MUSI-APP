@@ -1,0 +1,170 @@
+.auth-container {
+    box-sizing: border-box;
+    display: flex;
+    width: min(100%, 470px);
+    flex-direction: column;
+    align-items: center;
+    margin: 30px auto;
+    padding: 10px;
+}
+
+.authBrand {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .18em;
+}
+
+.logo-img {
+    display: block;
+    width: 142px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.authPanel {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+}
+
+.authHeading {
+    width: 100%;
+    margin-bottom: 2px;
+    text-align: center;
+}
+
+.authEyebrow,
+.authHeading p { display: none; }
+
+.authHeading h1 {
+    max-width: 100%;
+    margin: 6px 0;
+    color: var(--text-primary);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.LoginDefault-input,
+.LoginGoogle-input,
+.LoginFacebook-input,
+.ForgotPassword-input {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.or-text {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+.or-text p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.signup-text-container {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.signup-text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.signup-link {
+    padding: 0;
+    border: 0;
+    color: var(--text-primary);
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .18s ease;
+}
+
+.signup-link:hover,
+.signup-link:focus-visible { color: var(--color-text-accent); }
+.signup-link:focus-visible { border-radius: 3px; outline: 2px solid var(--color-input-focus); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+    .auth-container {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100dvh;
+        justify-content: center;
+        gap: 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        margin: 0;
+        padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+        background:
+            radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--color-input-focus) 8%, transparent), transparent 42%),
+            var(--bg-dark-theme);
+    }
+
+    .authBrand { gap: 6px; margin: 0 0 2px; font-size: 10px; }
+    .logo-img { width: 112px; height: 44px; }
+
+    .authPanel {
+        max-width: 440px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .authHeading { margin-bottom: 8px; text-align: left; }
+    .authEyebrow { display: block; margin-bottom: 6px; color: var(--color-text-accent); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+    .authHeading h1 { margin: 0; font-size: clamp(23px, 6.4vw, 27px); line-height: 1.2; letter-spacing: -.025em; }
+    .authHeading p { display: block; margin-top: 6px; color: var(--text-secondary); font-size: 12px; line-height: 1.45; }
+
+    .LoginDefault-input,
+    .LoginGoogle-input,
+    .LoginFacebook-input { margin: 5px 0; }
+    .or-text { margin: 4px 0; }
+    .or-text p { font-size: 12px; }
+    .signup-text-container { margin-top: 15px; }
+    .signup-text { font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+    .auth-container { padding-inline: 12px; }
+    .authPanel { padding-inline: 0; }
+    .authHeading h1 { font-size: 23px; }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+    .auth-container { justify-content: flex-start; gap: 7px; padding-block: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
+    .authBrand { display: flex; align-items: center; gap: 9px; margin: 0; }
+    .logo-img { width: 108px; height: 42px; }
+    .authPanel { padding-block: 0; }
+    .authHeading { margin-bottom: 5px; }
+    .authHeading h1 { font-size: 24px; }
+    .authHeading p { margin-top: 4px; }
+    .signup-text-container { margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signup-link { transition: none; }
+}

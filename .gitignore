@@ -1,0 +1,17 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# Local environment and credentials
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime and machine-specific files
+**/*.log
+**/uploads/
+**/.codex-attachments/
+**/.postman/
+**/.wrangler/
+**/postman/globals/workspace.globals.yaml

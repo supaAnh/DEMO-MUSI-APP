@@ -1,0 +1,11 @@
+.logo-img {
+    width: 30px;
+    height: 30px;
+    
+}
+
+.facebook-btn {
+    background-color: var(--color-bg-btn-facebook);
+    color: var(--color-bg-btn-submit); /* Màu chữ trắng */
+    font-weight: bold;
+}

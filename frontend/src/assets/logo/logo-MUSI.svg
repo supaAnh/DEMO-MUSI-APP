@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 185" width="260" height="101" fill="none">
+  <!-- LỚP 1: Phần chữ "musi" (mã màu #006F8B) -->
+  <g id="musi-wordmark" fill="none" stroke="#006F8B" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Chữ m -->
+    <path id="letter-m" fill="none" d="M 36 148 L 36 103 A 25 25 0 0 1 86 103 L 86 148 M 86 103 A 25 25 0 0 1 136 103 L 136 148" />
+
+    <!-- Chữ u -->
+    <path id="letter-u" fill="none" d="M 192 78 L 192 122 A 26 26 0 0 0 244 122 M 244 78 L 244 148" />
+
+    <!-- Chữ s -->
+    <path id="letter-s" fill="none" d="M 348 86 C 341 79, 333 78, 324 78 C 308 78, 298 85, 298 95 C 298 106, 309 110, 325 113 C 341 116, 352 121, 352 132 C 352 142, 340 148, 324 148 C 313 148, 304 145, 298 139" />
+
+    <!-- Thân chữ i -->
+    <path id="letter-i-stem" fill="none" d="M 408 96 L 408 148" />
+  </g>
+
+  <!-- LỚP 2: Biểu tượng nốt nhạc móc đơn (mã màu #006F8B) -->
+  <g id="musi-note-icon" fill="none">
+    <!-- Đầu nốt nhạc -->
+    <circle cx="408" cy="58" r="14.5" fill="#006F8B" />
+    <!-- Thân và lá cờ nốt nhạc -->
+    <path fill="none" stroke="#006F8B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M 418 58 L 418 22 C 434 22, 448 31, 448 45" />
+  </g>
+</svg>

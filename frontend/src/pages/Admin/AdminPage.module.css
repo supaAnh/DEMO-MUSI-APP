@@ -1,0 +1,9 @@
+.page { height:100vh; min-height:0; overflow:hidden; display:flex; flex-direction:column; box-sizing:border-box; padding: 12px; background:var(--bg-dark-theme); color:var(--text-primary); }
+.header { height:48px; min-height:48px; display:flex; align-items:center; }
+.header button { display:flex; align-items:center; gap:8px; padding: 8px 12px; border:1px solid var(--border-default); border-radius:7px; background:var(--color-bg-page); color:var(--text-secondary); cursor:pointer; }
+.header button:hover { color: var(--color-text-accent,#006F8B); border-color:var(--color-input-focus,#006F8B); }
+.content { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; border-radius:8px; background:var(--color-bg-page,#20272d); scrollbar-width:thin; scrollbar-color:var(--scrollbar-thumb) transparent; }
+.content::-webkit-scrollbar { width:6px; }
+.content::-webkit-scrollbar-track { background:transparent; }
+.content::-webkit-scrollbar-thumb { background:var(--scrollbar-thumb); border-radius:8px; }
+.content::-webkit-scrollbar-thumb:hover { background:var(--scrollbar-thumb-hover); }

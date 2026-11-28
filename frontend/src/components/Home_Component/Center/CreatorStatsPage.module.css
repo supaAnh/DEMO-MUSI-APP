@@ -1,0 +1,173 @@
+.centerStats {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 920px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 18px clamp(14px, 2.4vw, 24px) var(--mobile-center-bottom-clearance, 210px);
+    color: var(--text-primary);
+}
+
+.statsDialog,
+.statsPage,
+.statsCenterPage {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.statsCenterPage > header {
+    position: static;
+    display: block;
+    margin: 0 0 18px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--border-default);
+    background: transparent;
+}
+
+.statsCenterPage > header > div { display: grid; gap: 4px; }
+.statsCenterPage > header span { color: var(--color-text-accent); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.statsCenterPage > header h1 { margin: 0; color: var(--text-primary); font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; line-height: 1.2; }
+.statsContent { display: block; min-height: 0; overflow: visible; padding: 0; }
+
+.statsTotals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.statsTotals article { display: grid; gap: 6px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-raised); }
+.statsTotals small { color: var(--text-secondary); font-size: 13px; line-height: 1.35; }
+.statsTotals strong { color: var(--text-primary); font-size: 26px; font-weight: 800; line-height: 1.1; }
+
+.statsChart,
+.statsTop { margin-top: 14px; padding: 16px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-raised); }
+.statsChartHeader { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; margin-bottom: 12px; }
+.statsChart h2,
+.statsTop h2 { margin: 0; color: var(--text-primary); font-size: 16px; font-weight: 800; line-height: 1.3; }
+.statsBarValue { display: block; flex: 0 1 auto; max-width: 56%; overflow: hidden; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--color-input-focus) 55%, var(--border-default)); border-radius: 999px; color: var(--text-primary); background: color-mix(in srgb, var(--color-input-focus) 12%, var(--surface-raised)); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.statsBars { box-sizing: border-box; height: 176px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 8px; padding-top: 14px; }
+.statsBars > button { display: flex; width: 100%; height: 100%; min-width: 0; flex-direction: column; align-items: center; justify-content: end; gap: 6px; padding: 5px 2px; border: 1px solid transparent; border-radius: 8px; color: var(--text-primary); background: transparent; cursor: pointer; }
+.statsBars > button:focus-visible { outline: 2px solid var(--color-input-focus); outline-offset: 2px; }
+.statsBars > button[aria-pressed="true"] { border-color: var(--color-input-focus); background: color-mix(in srgb, var(--color-input-focus) 6%, transparent); }
+.statsBars > button[aria-pressed="true"] i { filter: brightness(1.18); }
+.statsBars i { display: block; width: min(28px, 70%); min-height: 5px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--color-input-focus), color-mix(in srgb, var(--color-input-focus) 35%, var(--surface-raised))); }
+.statsBarsEmpty i { background: color-mix(in srgb, var(--text-muted) 55%, transparent); }
+.statsBars small { color: var(--text-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.statsChartEmpty { margin: 8px 0 0; color: var(--text-secondary); text-align: center; font-size: 13px; }
+
+.statsTop { padding-bottom: 4px; }
+.statsTop h2 { margin-bottom: 10px; }
+.statsSongList { display: flex; flex-direction: column; }
+.statsSongRow { box-sizing: border-box; display: grid; grid-template-columns: 28px var(--vertical-item-cover-size) minmax(0, 1fr); align-items: center; gap: var(--vertical-item-row-gap); width: 100%; min-width: 0; min-height: var(--vertical-item-row-height); padding: 5px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--text-secondary) 18%, transparent); color: var(--text-primary); background: transparent; font: inherit; text-align: left; cursor: pointer; }
+.statsSongRank { color: var(--text-muted); font-size: 13px; font-weight: 600; text-align: center; }
+.statsSongCover { display: block; width: var(--vertical-item-cover-size); height: var(--vertical-item-cover-size); flex: 0 0 var(--vertical-item-cover-size); overflow: hidden; border-radius: 5px; object-fit: cover; background: var(--surface-input); }
+.statsSongCopy { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+.statsSongCopy strong,
+.statsSongCopy small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statsSongCopy strong { color: var(--text-primary); font-size: 15px; font-weight: var(--font-weight-vertical-item-title); line-height: 1.4; }
+.statsSongCopy small { display: flex; align-items: center; color: var(--text-secondary); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.statsSongCopy small i { margin: 0 6px; color: var(--text-muted); font-style: normal; }
+.statsSongRow:hover,
+.statsSongRow:focus-visible { background: var(--surface-hover); outline: none; }
+.statsError,
+.statsTop > p { padding: 24px 0; color: var(--text-secondary); text-align: center; font-size: 14px; }
+
+.statsSkeleton { display: grid; gap: 14px; }
+.statsSkeletonTotals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.statsSkeletonTotals article,
+.statsSkeletonPanel { box-sizing: border-box; min-width: 0; padding: 14px 16px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-raised); }
+.statsSkeletonTotals article { display: grid; align-content: center; gap: 10px; min-height: 86px; }
+.statsSkeletonBlock { display: block; overflow: hidden; border-radius: 6px; background: linear-gradient(100deg, color-mix(in srgb, var(--text-muted) 13%, var(--surface-hover)) 20%, color-mix(in srgb, var(--text-primary) 16%, var(--surface-hover)) 42%, color-mix(in srgb, var(--text-muted) 13%, var(--surface-hover)) 64%); background-size: 220% 100%; animation: statsShimmer 1.45s ease-in-out infinite; }
+.statsSkeletonTotals .statsSkeletonBlock:first-child { width: 48%; height: 13px; }
+.statsSkeletonTotals .statsSkeletonValue { width: 30%; height: 27px; }
+.statsSkeletonHeading { width: 44%; height: 16px; margin-bottom: 12px; }
+.statsSkeletonChart { height: 150px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 8px; }
+.statsSkeletonChart > span { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: end; gap: 7px; }
+.statsSkeletonChart i { width: min(28px, 70%); min-height: 12px; border-radius: 6px 6px 3px 3px; }
+.statsSkeletonChart b { width: 28px; height: 9px; }
+.statsSkeletonRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 47px; border-top: 1px solid var(--border-default); }
+.statsSkeletonRow > span { flex: 1; display: grid; gap: 6px; min-width: 0; }
+.statsSkeletonRow i:first-child { width: 72%; height: 12px; }
+.statsSkeletonRow i:last-child { width: 32%; height: 10px; }
+.statsSkeletonRow > b { width: 24px; height: 14px; flex: 0 0 auto; }
+@keyframes statsShimmer { 0% { background-position: 100% 0; } 100% { background-position: -120% 0; } }
+
+@media (min-width: 761px) and (max-width: 1100px), (min-width: 1101px) and (max-width: 1366px) and (max-height: 1024px) and (hover: none) and (pointer: coarse) {
+    .centerStats { max-width: 1040px; padding: 24px 22px var(--mobile-center-bottom-clearance, 260px); }
+    .statsCenterPage > header { margin-bottom: 22px; padding-bottom: 18px; }
+    .statsCenterPage > header span { font-size: 14px; }
+    .statsCenterPage > header h1 { font-size: clamp(30px, 3.4vw, 36px); }
+    .statsTotals { gap: 16px; }
+    .statsTotals article { gap: 8px; padding: 20px 22px; border-radius: 16px; }
+    .statsTotals small { font-size: 16px; }
+    .statsTotals strong { font-size: 32px; }
+    .statsChart, .statsTop { margin-top: 18px; padding: 20px 22px; border-radius: 16px; }
+    .statsChart h2, .statsTop h2 { font-size: 20px; }
+    .statsBars { height: 220px; gap: 12px; padding-top: 18px; }
+    .statsBars i { width: min(38px, 68%); }
+    .statsBars small { font-size: 15px; }
+    .statsSongRow { grid-template-columns: 30px var(--vertical-item-cover-size) minmax(0, 1fr); gap: var(--vertical-item-row-gap); min-height: var(--vertical-item-row-height); }
+    .statsSongCover { width: var(--vertical-item-cover-size); height: var(--vertical-item-cover-size); flex-basis: var(--vertical-item-cover-size); border-radius: 7px; }
+    .statsSongRank { font-size: 16px; }
+    .statsSongCopy strong { font-size: 18px; }
+    .statsSongCopy small { font-size: 15px; }
+    .statsSkeleton { gap: 18px; }
+    .statsSkeletonTotals { gap: 16px; }
+    .statsSkeletonTotals article, .statsSkeletonPanel { padding: 20px 22px; border-radius: 16px; }
+    .statsSkeletonTotals article { min-height: 112px; }
+    .statsSkeletonTotals .statsSkeletonBlock:first-child { height: 16px; }
+    .statsSkeletonTotals .statsSkeletonValue { height: 34px; }
+    .statsSkeletonChart { height: 210px; gap: 12px; }
+    .statsSkeletonRow { min-height: 72px; }
+}
+
+@media (max-width: 760px) {
+    .centerStats { flex: 1 1 auto; height: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px calc(var(--mobile-center-bottom-clearance, 210px) + 20px); scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+    .statsCenterPage > header { margin-bottom: 14px; padding-bottom: 12px; }
+    .statsCenterPage > header span { font-size: 11px; }
+    .statsCenterPage > header h1 { font-size: 23px; }
+    .statsTotals { gap: 8px; }
+    .statsTotals article { padding: 12px 11px; }
+    .statsTotals small { font-size: 12px; }
+    .statsTotals strong { font-size: 23px; }
+    .statsChart,
+    .statsTop { margin-top: 12px; padding: 13px 12px; }
+    .statsChart h2,
+    .statsTop h2 { font-size: 15px; }
+    .statsChartHeader { align-items: flex-start; flex-direction: column; gap: 7px; }
+    .statsBarValue { max-width: 100%; font-size: 12px; }
+    .statsBars { height: 158px; gap: 4px; padding-top: 6px; }
+    .statsBars > button { min-height: 42px; padding: 4px 1px; }
+    .statsBars small { font-size: 11px; }
+    .statsSongRow { grid-template-columns: 25px var(--vertical-item-cover-size) minmax(0, 1fr); gap: var(--vertical-item-row-gap); min-height: var(--vertical-item-row-height); }
+    .statsSongCover { width: var(--vertical-item-cover-size); height: var(--vertical-item-cover-size); flex-basis: var(--vertical-item-cover-size); }
+    .statsSongCopy strong { font-size: 14px; }
+    .statsSongCopy small { font-size: 12px; }
+}
+
+@media (max-width: 1100px) {
+    .centerStats { padding-top: 0; }
+    .statsCenterPage > header {
+        display: flex;
+        min-height: 42px;
+        align-items: center;
+        margin-bottom: 14px;
+        padding: 0 0 8px 52px;
+    }
+    .statsCenterPage > header > div { display: flex; min-width: 0; align-items: center; }
+    .statsCenterPage > header span { display: none; }
+    .statsCenterPage > header h1 { overflow: hidden; font-size: clamp(18px, 5vw, 23px); text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@media (max-width: 380px) {
+    .centerStats { padding-inline: 8px; }
+    .statsChart,
+    .statsTop { padding-inline: 10px; }
+    .statsSongRow { grid-template-columns: 18px 48px minmax(0, 1fr); gap: 8px; }
+    .statsSongCover { width: 48px; height: 48px; flex-basis: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .statsSkeletonBlock { animation: none; } }

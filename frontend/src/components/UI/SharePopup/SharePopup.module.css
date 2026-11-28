@@ -1,0 +1,115 @@
+.backdrop {
+    position: absolute;
+    top: 62px;
+    left: 16px;
+    z-index: 9000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    width: min(560px, calc(100vw - 32px));
+    background: transparent;
+}
+
+.popup {
+    width: min(560px, 100%);
+    padding: 10px;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    color: var(--text-primary);
+    background: var(--color-bg-page);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.header, .shareRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header {
+    margin-bottom: 16px;
+}
+
+.eyebrow, .label {
+    display: block;
+    margin: 0 0 5px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.closeButton, .copyButton {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+.closeButton {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.shareRow {
+    min-width: 0;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.valueBlock {
+    min-width: 0;
+}
+
+.code {
+    color: var(--color-text-accent);
+    font-size: 20px;
+    letter-spacing: 0.18em;
+}
+
+.link {
+    display: block;
+    max-width: 390px;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copyButton {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.copyButton:hover, .closeButton:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 520px) {
+    .backdrop { left: 8px; right: 8px; }
+    .popup { padding: 16px; }
+    .shareRow { align-items: flex-start; }
+    .link { max-width: 210px; }
+    .copyButton span { display: none; }
+}

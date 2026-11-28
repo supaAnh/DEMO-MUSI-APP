@@ -1,0 +1,258 @@
+.container {
+    --player-border-radius: 27px;
+    isolation: isolate;
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 10px;
+    width: min(var(--player-width, 460px), calc(100vw - 20px));
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border-radius: var(--player-border-radius);
+    transform: translateX(-50%);
+    transition: opacity 140ms linear;
+}
+
+.container[data-player-dragging="true"] {
+    z-index: 50;
+    opacity: calc(1 - var(--mobile-player-drag-progress, 0));
+    transition: none;
+}
+
+@media (min-width: 1101px) {
+    .container {
+        bottom: 18px;
+        --player-border-radius: 27px;
+    }
+}
+
+.glass-surface {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--player-border-radius);
+    overflow: visible;
+    isolation: isolate;
+    clip-path: none;
+    filter: none;
+}
+
+.glass-surface :global(.glass-container) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--player-border-radius) !important;
+    border: .5px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 24%, transparent);
+    box-shadow:
+        inset 0 .5px 0 color-mix(in srgb, var(--text-primary) 20%, transparent),
+        inset 0 -.5px 0 color-mix(in srgb, var(--text-primary) 5%, transparent),
+        0 8px 24px rgba(0, 0, 0, .08);
+    -webkit-backdrop-filter: blur(4px) saturate(150%);
+    backdrop-filter: blur(4px) saturate(150%);
+}
+
+.glass-surface :global(.glass-container canvas) {
+    z-index: 0 !important;
+    pointer-events: none;
+    opacity: .08;
+    border-radius: inherit;
+}
+
+:global(:root[data-theme="light"]) .glass-surface :global(.glass-container) {
+    background: rgba(244, 249, 251, .22);
+}
+
+:global(:root:not([data-theme="light"])) .glass-surface :global(.glass-container) {
+    background: rgba(18, 23, 27, .18);
+}
+
+/* PlayerPage temporarily keeps the floating player legible in dark styling,
+   without changing the user's site-wide appearance preference. */
+.container[data-player-theme="dark"] {
+    --bg-dark-theme: #101719;
+    --surface-raised: #1d282d;
+    --surface-hover: #3b494f;
+    --border-default: #435158;
+    --text-primary: #f5f8fa;
+    --text-secondary: #aebbc1;
+    --color-icon-default: #dce6e9;
+    --color-text-accent: #006F8B;
+    --color-input-focus: #006F8B;
+}
+
+:global(:root[data-theme="light"]) .container[data-player-theme="dark"] .glass-surface :global(.glass-container),
+.container[data-player-theme="dark"] .glass-surface :global(.glass-container) {
+    border-color: rgba(224, 241, 247, .18);
+    background: rgba(15, 23, 27, .36);
+    box-shadow: inset 0 .5px 0 rgba(255, 255, 255, .2), inset 0 -.5px 0 rgba(255, 255, 255, .04), 0 8px 24px rgba(0, 0, 0, .2);
+}
+
+.glass-surface :global(.liquid-glass-player-content) {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+.glass-content {
+    box-sizing: border-box;
+    flex: 1 1 0%;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 16px;
+    color: var(--text-primary);
+    font: 500 12px/1.2 var(--font-main);
+}
+
+.mobilePlayerContent { display: none; }
+
+/* 1. KHỐI BÊN TRÁI */
+.song-info {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 var(--song-info-width, 220px);
+    width: var(--song-info-width, 220px);
+    max-width: none;
+    display: flex;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+/* 2. KHỐI Ở GIỮA */
+.song-process {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+/* 3. KHỐI BÊN PHẢI */
+.volumn-setting {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.volume-expanded {
+    z-index: 3;
+    flex-basis: auto;
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+}
+
+.volume-expanded > div {
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.volume-open .song-info {
+    flex: 0 0 32px;
+    width: 32px;
+    max-width: 32px;
+}
+
+@media (max-width: 760px) {
+    .container {
+        --player-border-radius: 14px;
+        --mobile-player-gutter: clamp(10px, 2.8vw, 13px);
+        --mobile-play-size: clamp(36px, 8.8vw, 40px);
+    }
+    .container { left: 50%; right: auto; bottom: calc(var(--mobile-nav-height, clamp(48px, 5.8dvh, 54px)) + 10px + env(safe-area-inset-bottom)); width: min(380px, calc(100vw - 28px)); max-width: calc(100vw - 28px); height: var(--mobile-player-height, clamp(78px, 9dvh, 86px)); transform: translateX(-50%); }
+    .glass-surface :global(.glass-container) { border-color: color-mix(in srgb, var(--text-primary) 15%, transparent); background: color-mix(in srgb, var(--surface-raised) 68%, transparent); box-shadow: 0 4px 12px rgba(0,0,0,.16), inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--text-primary) 5%, transparent); -webkit-backdrop-filter: blur(6px) saturate(165%); backdrop-filter: blur(6px) saturate(165%); }
+    .glass-surface :global(.glass-container canvas) { opacity: .08; }
+    .glass-content { display: none; }
+    .mobilePlayerContent { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; width: 100%; height: 100%; gap: 0; padding: 2px var(--mobile-player-gutter); box-sizing: border-box; color: var(--text-primary); touch-action: none; }
+    .mobileTopRow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; column-gap: 0; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; }
+    .mobileSong { grid-column: 1 / span 3; display: flex; align-items: center; width: 100%; min-width: 0; height: 100%; gap: clamp(8px, 2.3vw, 10px); padding: 0 0 0 max(0px, calc(16.6667% - clamp(21px, 5.225vw, 23px))); border: 0; color: inherit; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+    .mobileCover { display: block; width: clamp(34px, 8.5vw, 37px); height: clamp(34px, 8.5vw, 37px); flex: 0 0 clamp(34px, 8.5vw, 37px); overflow: hidden; border-radius: 7px; }
+    .mobileCover > :first-child { width: 100%; height: 100%; }
+    .mobileSongText { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+    .mobileSongText strong, .mobileSongText small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mobileSongText strong { font-size: clamp(12px, 3.2vw, 14px); font-weight: 600; -webkit-text-stroke: 0; }
+    .mobileSongText small { color: var(--text-secondary); font-size: clamp(10px, 2.7vw, 12px); font-weight: 400; }
+    .mobileLike { grid-column: 4; display: grid; width: 100%; height: 32px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--text-secondary); background: transparent; cursor: pointer; }
+    .mobileLiked, .mobileControlActive { color: var(--color-text-accent) !important; }
+    .mobileControls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; flex: 0 0 24px; width: 100%; }
+    .mobileControls button { display: grid; width: 100%; height: 24px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--text-secondary); background: transparent; cursor: pointer; }
+    .mobileControls button svg { width: 14px; height: 14px; }
+    .mobileControls button:active { transform: scale(.94); }
+    .mobilePlay { grid-column: 5; justify-self: center; display: grid; width: clamp(34px, 8vw, 36px); height: clamp(34px, 8vw, 36px); place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--surface-raised); background: var(--text-primary); cursor: pointer; }
+    .mobilePlay:active { transform: scale(.94); }
+    .mobileControls .mobileClose { color: color-mix(in srgb, var(--text-secondary) 78%, transparent); }
+}
+
+@media (min-width: 761px) and (max-width: 1100px), (min-width: 1101px) and (max-width: 1366px) and (max-height: 1024px) and (hover: none) and (pointer: coarse) {
+    .container {
+        --player-border-radius: 18px;
+        --mobile-player-gutter: 18px;
+        --mobile-play-size: 42px;
+        left: 50%;
+        right: auto;
+        bottom: calc(max(60px, var(--mobile-nav-height, 60px)) + 8px + env(safe-area-inset-bottom));
+        width: min(560px, calc(100vw - 32px));
+        max-width: min(560px, calc(100vw - 32px));
+        min-width: 0;
+        height: var(--mobile-player-height, 96px);
+        transform: translateX(-50%);
+    }
+    .glass-surface :global(.glass-container) {
+        border-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
+        background: color-mix(in srgb, var(--surface-raised) 68%, transparent);
+        box-shadow: 0 5px 16px rgba(0,0,0,.18), inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--text-primary) 5%, transparent);
+        -webkit-backdrop-filter: blur(6px) saturate(165%);
+        backdrop-filter: blur(6px) saturate(165%);
+    }
+    .glass-content { display: none; }
+    .mobilePlayerContent { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; width: 100%; height: 100%; gap: 0; padding: 5px var(--mobile-player-gutter) 4px; box-sizing: border-box; color: var(--text-primary); touch-action: none; }
+    .mobileTopRow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; }
+    .mobileSong { grid-column: 1 / span 3; display: flex; align-items: center; width: 100%; min-width: 0; height: 100%; gap: 9px; padding: 0 0 0 max(0px, calc(16.6667% - 23px)); border: 0; color: inherit; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+    .mobileCover { display: block; width: 42px; height: 42px; flex: 0 0 42px; overflow: hidden; border-radius: 8px; }
+    .mobileCover > :first-child { width: 100%; height: 100%; }
+    .mobileSongText { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+    .mobileSongText strong, .mobileSongText small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mobileSongText strong { font-size: clamp(14px, 1.6vw, 16px); font-weight: 600; }
+    .mobileSongText small { color: var(--text-secondary); font-size: clamp(12px, 1.35vw, 14px); font-weight: 400; }
+    .mobileLike { grid-column: 4; display: grid; width: 100%; height: 38px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--text-secondary); background: transparent; cursor: pointer; }
+    .mobileLiked, .mobileControlActive { color: var(--color-text-accent) !important; }
+    .mobileControls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; flex: 0 0 28px; width: 100%; }
+    .mobileControls button { display: grid; width: 100%; height: 28px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--text-secondary); background: transparent; cursor: pointer; }
+    .mobileControls button svg { width: 16px; height: 16px; }
+    .mobilePlay { grid-column: 5; justify-self: center; display: grid; width: var(--mobile-play-size); height: var(--mobile-play-size); place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--surface-raised); background: var(--text-primary); cursor: pointer; }
+    .mobileControls .mobileClose { color: color-mix(in srgb, var(--text-secondary) 78%, transparent); }
+}
+
+@media (max-width: 380px) {
+    .container {
+        width: min(360px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+    }
+}
+

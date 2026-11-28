@@ -1,0 +1,10 @@
+node_modules/
+.env
+uploads/
+.postman/
+
+# Local planning and diagnostic artifacts
+/tasks/
+*.log
+/test-like.js
+/migrate-fk.js

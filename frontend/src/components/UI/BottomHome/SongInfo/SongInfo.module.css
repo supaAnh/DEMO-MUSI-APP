@@ -1,0 +1,204 @@
+.container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Khối bọc ảnh */
+.cover-wrapper {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--surface-raised);
+    display: block;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+.cover-wrapper:focus-visible { outline: 2px solid var(--color-input-focus); outline-offset: 2px; }
+.cover-wrapper:disabled { cursor: default; }
+
+.cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-placeholder {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background-color: var(--surface-raised);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-icon-default);
+}
+
+/* Khối bọc chữ */
+.info-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 5px;
+    overflow: visible;
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+}
+
+.metadata-hidden {
+    display: none;
+}
+
+/* Tên bài hát */
+.title {
+    margin: 0;
+    flex: 0 1 var(--song-title-max-width, 170px);
+    min-width: min(64px, 100%);
+    max-width: var(--song-title-max-width, 170px);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    padding-block: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: var(--song-title-max-width, 170px);
+    filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--bg-dark-theme) 26%, transparent));
+}
+
+.title-artist-line { display: inline-flex; align-items: baseline; gap: 5px; min-width: max-content; white-space: nowrap; }
+.title-artist-line strong { color: var(--text-primary); font: inherit; }
+.open-player {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.open-player:disabled { cursor: default; }
+.open-player:not(:disabled):hover strong { color: var(--color-text-accent); }
+.open-player:focus-visible { outline: 2px solid var(--color-input-focus); outline-offset: 2px; border-radius: 3px; }
+:global(:root[data-theme="light"]) .title,
+:global(:root[data-theme="light"]) .title-artist-line strong,
+:global(:root[data-theme="light"]) .title-separator,
+:global(:root[data-theme="light"]) .artist { color: #000 !important; }
+.title-separator, .artist { color: var(--text-secondary); font-weight: 500; }
+
+.empty-text {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    color: var(--color-text-inside-input);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Nút yêu thích */
+.fav-btn {
+    --favorite-star-color: #40D2FF;
+    position: relative;
+    width: 26px;
+    height: 26px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-icon-default);
+    cursor: pointer;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, transform 0.15s, background-color 0.2s, border-color 0.2s;
+    margin-left: 4px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+:global(:root[data-theme="light"]) .fav-btn {
+    color: #000;
+}
+
+:global(:root[data-theme="light"]) .fav-btn svg {
+    filter: none;
+}
+
+:global(:root[data-theme="light"]) .fav-btn.liked svg {
+    color: var(--favorite-star-color) !important;
+    fill: var(--favorite-star-color) !important;
+}
+
+:global(:root[data-theme="light"]) .fav-btn:hover:not(.liked) { color: #000; }
+:global(:root[data-theme="light"]) .fav-btn.liked,
+:global(:root[data-theme="light"]) .fav-btn.liked:hover { color: var(--favorite-star-color); }
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .title,
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .title-artist-line strong {
+    color: #f5f8fa !important;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .title-separator,
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .artist {
+    color: #aebbc1 !important;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .fav-btn {
+    color: #dce6e9;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .fav-btn.liked,
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .fav-btn.liked svg {
+    color: var(--favorite-star-color) !important;
+    fill: var(--favorite-star-color) !important;
+}
+
+.fav-btn:hover {
+    color: var(--color-text-accent);
+    border-color: color-mix(in srgb, var(--text-primary) 16%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 66%, transparent);
+    transform: scale(1.06);
+}
+
+.fav-btn.liked {
+    color: var(--favorite-star-color);
+}
+
+.favorite-hidden {
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.fav-btn.liked:hover {
+    color: var(--favorite-star-color);
+    filter: brightness(1.2);
+}
+
+@media (max-width: 640px) {
+    .container { width: 100%; min-width: 0; gap: 4px; }
+    .cover-wrapper, .cover-placeholder { width: 28px; height: 28px; }
+    .info-wrapper { gap: 3px; }
+    .title { font-size: 10px; }
+    .title-measure { font-size: 10px; }
+    .fav-btn { width: 22px; height: 22px; margin-left: 0; padding: 2px; }
+    .fav-btn svg { width: 16px; height: 16px; }
+}

@@ -1,0 +1,92 @@
+.glassHost {
+    position: fixed;
+    z-index: 10000;
+    top: 12px;
+    left: 50%;
+    max-width: min(720px, calc(100vw - 24px));
+    box-sizing: border-box;
+    min-height: 42px;
+    overflow: visible;
+    border-radius: 999px;
+    isolation: isolate;
+    transform: translateX(-50%);
+    animation: toast-in .28s ease-out;
+}
+
+.glassHost :global(.glass-container) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: visible;
+    border: .5px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 24%, transparent);
+    box-shadow:
+        inset 0 .5px 0 color-mix(in srgb, var(--text-primary) 20%, transparent),
+        inset 0 -.5px 0 color-mix(in srgb, var(--text-primary) 5%, transparent),
+        0 8px 24px rgba(0, 0, 0, .08);
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
+}
+
+.glassHost :global(.glass-container canvas) {
+    z-index: 0 !important;
+    opacity: .08;
+    pointer-events: none;
+}
+
+.glassHost :global(.liquid-glass-player-content) {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+.toast {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 42px;
+    padding: 7px 16px;
+    justify-content: center;
+    border-radius: inherit;
+    color: var(--text-primary);
+    background: transparent;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    animation: toast-content-in .24s ease-out;
+}
+
+.toast span { flex: 0 1 auto; min-width: 0; max-width: calc(100vw - 88px); overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.icon { flex: none; }
+.success .icon { color: #69D59B; }
+.error .icon { color: #FF777F; }
+.info .icon { color: #72D4F2; }
+
+@keyframes toast-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes toast-content-in {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 520px) {
+    .toast { gap: 8px; padding: 6px 12px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glassHost,
+    .toast { animation: none; }
+}

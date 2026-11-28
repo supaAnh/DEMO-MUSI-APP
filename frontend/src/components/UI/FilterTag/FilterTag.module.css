@@ -1,0 +1,71 @@
+.menu-list {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+/* Được chọn */
+.selected {
+    background-color: var(--surface-raised);
+    color: var(--text-primary);
+    width: 80px;
+    height: 30px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--border-default);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.unselected {
+    background-color: transparent;
+    color: var(--text-secondary);
+    width: 80px;
+    height: 30px;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.unselected:hover {
+    background-color: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.menu-item {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .tag-container { width: 100%; }
+    .menu-list {
+        width: 100%;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--border-default);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--surface-input) 76%, transparent);
+    }
+
+    .selected,
+    .unselected {
+        flex: 1 1 0;
+        width: auto;
+        height: 42px;
+        border-radius: 9px;
+        font-size: 16px;
+    }
+
+    .menu-item { font-size: 16px; }
+}
+

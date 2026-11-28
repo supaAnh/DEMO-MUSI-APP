@@ -1,0 +1,216 @@
+.queue-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.song-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    border-radius: 4px;
+    padding: 6px 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    gap: 6px;
+    position: relative;
+    text-align: left;
+    user-select: none;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.reordering .song-item {
+    transition: transform 190ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.reordering .song-item.dragging {
+    transition: none;
+}
+
+
+.song-item:hover, 
+.song-item:has([data-menu-open="true"]) {
+    background-color: var(--surface-raised);
+}
+
+.song-item.current-song {
+    background-color: color-mix(in srgb, var(--color-input-focus) 15%, var(--surface-raised));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-input-focus) 34%, transparent);
+}
+
+.song-item.current-song:hover,
+.song-item.current-song:has([data-menu-open="true"]) {
+    background-color: color-mix(in srgb, var(--color-input-focus) 21%, var(--surface-raised));
+}
+
+.dragging {
+    opacity: .98;
+    z-index: 2;
+    background-color: var(--surface-raised);
+    box-shadow: 0 8px 22px rgba(0,0,0,.24);
+    transition: none;
+    cursor: grabbing;
+    will-change: transform;
+    touch-action: none;
+}
+
+/* --- ICON GRIP --- */
+.drag-handle {
+    padding-left: 8px;
+    cursor: grab;
+    touch-action: none;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+    width: 28px; /* Bù khoảng trống bên trái grip để cân với khoảng cách tới ảnh bìa */
+    box-sizing: border-box;
+    flex-shrink: 0; /* Không cho phép thu nhỏ */
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+}
+
+.song-item:hover .drag-handle, 
+.song-item:has([data-menu-open="true"]) .drag-handle {
+    opacity: 1; 
+}
+
+.song-item.dragging .drag-handle {
+    opacity: 1;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* --- ẢNH BÌA --- */
+.cover-frame {
+    display: block;
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border-radius: 4px;
+    flex-shrink: 0;
+    background: var(--surface-raised);
+}
+
+.cover-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: var(--surface-input);
+}
+/* --- THÔNG TIN CHỮ --- */
+.song-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; 
+}
+
+.song-title {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Tạo dấu ... */
+    width: 100%; /* Bắt buộc */
+}
+
+.song-artist {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    margin: 0;
+}
+
+/* --- KHU VỰC BÊN PHẢI --- */
+.action-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 40px;
+    flex-shrink: 0;
+}
+
+.song-item:hover [data-queue-actions-trigger],
+.song-item:focus-within [data-queue-actions-trigger] { opacity: 1; pointer-events: auto; }
+
+
+
+.queue-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+    padding-right: 4px;
+
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.3s ease;
+}
+
+/* Khi hover vào danh sách -> Hiện thanh cuộn cho Firefox */
+.queue-container:hover {
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR CHO CHROME / EDGE / SAFARI
+   ========================================= */
+
+/* Độ rộng thanh cuộn */
+.queue-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* Track (Phần nền thanh cuộn) */
+.queue-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Thumb (Nút con trượt) - Mặc định tàng hình */
+.queue-container::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+/* Khi HOVER vào khu vực danh sách -> Hiện con trượt màu xám mờ */
+.queue-container:hover::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+}
+
+/* Khi HOVER TRỰC TIẾP vào con trượt -> Đổi màu sáng hơn */
+.queue-container::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}

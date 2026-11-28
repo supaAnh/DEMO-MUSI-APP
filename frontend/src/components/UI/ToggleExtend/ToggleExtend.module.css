@@ -1,0 +1,48 @@
+.container {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-icon-default);
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.container:hover {
+    color: var(--color-text-accent);
+    transform: scale(1.06);
+}
+
+.container:active {
+    transform: scale(.94);
+}
+
+.container:focus-visible {
+    outline: 2px solid var(--color-input-focus);
+    outline-offset: 2px;
+}
+
+.collapsed {
+    box-sizing: border-box;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    margin-inline: auto;
+    border-radius: 8px;
+    transform: none;
+}
+
+.collapsed:hover {
+    color: var(--color-text-accent);
+    background-color: var(--surface-hover);
+    transform: none;
+}
+
+.collapsed:active {
+    transform: none;
+}
+

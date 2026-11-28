@@ -1,0 +1,27 @@
+.progress-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--color-bg-page);
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    height: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--color-input-focus);
+    transition: width 0.1s linear;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: 700;
+    color: #000;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+}

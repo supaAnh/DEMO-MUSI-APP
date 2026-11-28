@@ -1,0 +1,75 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    gap: 0;
+}
+
+.process-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.time-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    min-width: 40px;
+    text-align: center;
+    font-family: monospace;
+}
+
+/* Tùy chỉnh thẻ input range */
+.progress-bar {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    
+    /* Tô màu trắng cho phần đã chạy (--progress), màu xám cho phần còn lại */
+    background: linear-gradient(to right, var(--color-input-focus) var(--progress), var(--surface-hover) var(--progress));
+}
+
+/* Hover vào thanh process -> đổi màu xanh Spotify */
+.progress-bar:hover {
+    background: linear-gradient(to right, var(--color-input-focus) var(--progress), var(--surface-hover) var(--progress));
+}
+
+/* --- TÙY CHỈNH NÚT TRÒN (THUMB) --- */
+.progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    opacity: 0; /* Mặc định tàng hình */
+    transition: opacity 0.1s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.progress-bar::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+/* Hiển thị nút tròn khi hover vào thanh process */
+.progress-bar:hover::-webkit-slider-thumb {
+    opacity: 1;
+}
+.progress-bar:hover::-moz-range-thumb {
+    opacity: 1;
+}

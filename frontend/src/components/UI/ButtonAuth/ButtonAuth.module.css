@@ -1,0 +1,46 @@
+.btn {
+    width: 100%;
+    height: 50px;
+    padding: 10px;
+    border-radius: var(--radius-button-login);
+    border: none;
+    font-family: var(--font-main);
+    cursor: pointer;
+    
+    /* Gộp icon và chữ thành 1 khối sát nhau và căn giữa tâm nút */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Khoảng cách vừa đủ giữa icon và chữ */
+    
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    box-sizing: border-box;
+}
+  
+.btn:active {
+    transform: scale(0.98); 
+}
+  
+.btn:hover {
+    opacity: 0.8;
+}
+  
+.btn-icon-wrapper, 
+.btn-icon-right-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+}
+
+.btn-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.btn-text {
+    font-size: 16px; 
+    font-weight: Bold;
+}

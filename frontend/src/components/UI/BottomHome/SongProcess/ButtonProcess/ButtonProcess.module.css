@@ -1,0 +1,141 @@
+.button-process {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Các nút điều khiển phụ (Trộn, Lặp, Tới, Lùi) */
+.control-btn {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--bg-dark-theme) 26%, transparent));
+}
+
+:global(:root[data-theme="light"]) .control-btn {
+    color: #000;
+}
+
+:global(:root[data-theme="light"]) .control-btn svg {
+    filter: none;
+}
+
+:global(:root[data-theme="light"]) .control-btn:hover,
+:global(:root[data-theme="light"]) .control-btn.active-btn { color: #006F8B; }
+
+.control-btn:hover {
+    color: var(--color-text-accent);
+    border-color: color-mix(in srgb, var(--text-primary) 16%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 66%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 12%, transparent);
+    transform: scale(1.06);
+}
+
+.control-btn.active-btn {
+    color: #006F8B;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    filter: none;
+    transform: none;
+}
+
+.control-btn.active-btn:hover { background: transparent; border-color: transparent; box-shadow: none; filter: none; transform: none; }
+
+.control-btn.active-btn::after {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-input-focus);
+    content: "";
+    transform: translateX(-50%);
+}
+
+/* Nút Play/Pause chính giữa */
+.play-btn {
+    position: relative;
+    background: color-mix(in srgb, var(--text-primary) 94%, transparent);
+    color: var(--bg-dark-theme);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 52%, transparent);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .6);
+    transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.08);
+    background-color: var(--color-input-focus);
+    box-shadow: 0 5px 18px color-mix(in srgb, var(--color-input-focus) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .72);
+}
+
+:global(:root[data-theme="light"]) .play-btn {
+    background-color: rgba(239, 249, 252, .38);
+    -webkit-backdrop-filter: blur(18px) saturate(185%);
+    backdrop-filter: blur(18px) saturate(185%);
+    color: #000;
+    border: 1px solid color-mix(in srgb, var(--color-text-accent) 48%, rgba(255, 255, 255, .52));
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-text-accent) 18%, transparent), inset 0 1px 0 rgba(255, 255, 255, .68);
+}
+
+:global(:root[data-theme="light"]) .play-btn:hover {
+    background-color: rgba(0, 111, 139, .34);
+    color: #000;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .control-btn {
+    color: #dce6e9;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .control-btn:hover,
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .control-btn.active-btn {
+    color: #006F8B;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .play-btn {
+    color: #101719;
+    background: rgba(245, 248, 250, .96);
+    border-color: rgba(255, 255, 255, .55);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+:global(:root[data-theme="light"]) :global([data-player-theme="dark"]) .play-btn:hover {
+    color: #101719;
+    background: #006F8B;
+}
+
+.play-icon {
+    margin-left: 2px; 
+}
+
+@media (max-width: 640px) {
+    .button-process { gap: 6px; }
+    .control-btn { width: 22px; height: 24px; }
+    .control-btn svg { width: 15px; height: 15px; }
+    .play-btn { width: 26px; height: 26px; }
+}
+
+@media (max-width: 420px) {
+    .button-process { gap: 4px; }
+}

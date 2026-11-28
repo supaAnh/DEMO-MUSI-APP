@@ -1,0 +1,64 @@
+.container {
+    width: 100%;
+}
+
+.input-container {
+    display: flex;
+
+    flex-direction: column;
+    justify-content: center;
+    margin: 11px 0;
+    text-align: left;
+    overflow: visible;
+    text-overflow: ellipsis;
+}
+
+.label {
+    color: var(--color-bg-btn-submit);
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* Thêm các class mới từ đây trở xuống */
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 11px;
+}
+
+.icon-user {
+    position: absolute;
+    left: 18px;
+    color: #9e9e9e; /* Màu xám cho icon */
+    pointer-events: none; /* Rất quan trọng: Xuyên qua icon để click trúng input */
+    z-index: 10;
+}
+
+/* Ghi đè padding-left cho input để chừa chỗ cho icon */
+.input-field {
+    width: 100%;
+    padding-left: 46px !important; /* Đẩy chữ sang phải tránh icon */
+}
+
+.passwordToggle { display: grid; place-items: center; padding: 4px; border: 0; border-radius: 50%; color: var(--text-secondary); background: transparent; cursor: pointer; }
+.passwordToggle:hover, .passwordToggle:focus-visible { color: var(--color-text-accent); }
+.passwordToggle:focus-visible { outline: 2px solid var(--color-input-focus); outline-offset: 2px; }
+
+.submit-btn {
+    background-color: var(--surface-hover);
+    color: var(--text-primary);
+    width: 100%;
+    margin-top: -12px;
+}
+
+@media (max-width: 760px) {
+    .input-container { margin: 8px 0; }
+    .input-wrapper { margin-bottom: 8px; }
+    .icon-user { left: 15px; }
+    .input-field { padding-left: 43px !important; }
+    .submit-btn { height: 48px; margin-top: 2px; }
+}

@@ -1,0 +1,144 @@
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: var(--color-text-object);
+    font-weight: 500;
+}
+
+.album-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-default);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-input);
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23a7a7a7'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.album-select:focus {
+    border-color: var(--color-input-focus);
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 111, 139, 0.2);
+}
+
+.album-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-create-album {
+    background: none;
+    border: 1px dashed var(--border-default);
+    color: var(--color-text-object);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+}
+
+.btn-create-album:hover:not(:disabled) {
+    border-color: var(--color-input-focus);
+    color: var(--color-text-accent);
+}
+
+.btn-create-album:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.create-album-inline {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+}
+
+.create-album-inline input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--color-input-focus);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-input);
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.btn-confirm-album {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--color-input-focus);
+    color: #000;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-confirm-album:hover:not(:disabled) {
+    background-color: #6ee0ff;
+    transform: scale(1.02);
+}
+
+.btn-confirm-album:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-cancel-album {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-default);
+    background: none;
+    color: var(--color-text-object);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cancel-album:hover:not(:disabled) {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.btn-cancel-album:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.albums-loading {
+    font-size: 13px;
+    color: var(--color-text-inside-input);
+    padding: 8px 0;
+}

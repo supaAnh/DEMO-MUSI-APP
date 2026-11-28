@@ -1,6 +1,6 @@
 # Nhật ký thay đổi Musirist Frontend
 
-## Chưa phát hành — sau commit `5c968ee Fix: đề xuất nhạc liên tục và quản lý nội dung` (2026-11-28)
+## Chưa phát hành — sau commit `97f493c Fix: đồng bộ rail ngang và bảng bài hát creator` (2026-11-28)
 
 Các thay đổi giao diện và tương tác đang chờ đưa lên demo; chưa phải bản phát hành.
 
@@ -19,7 +19,7 @@ Các thay đổi giao diện và tương tác đang chờ đưa lên demo; chưa
 ### Quản lý nội dung người tạo
 
 - Thêm mục bài hát đã đăng tải trong UserInfo, kèm thao tác chỉnh sửa, xóa và đổi trạng thái công khai; bổ sung menu thao tác nhanh cho Playlist/Album trong thư viện.
-- Thêm hàng tiêu đề kiểu Spotify cho danh sách bài hát đã tải lên; có thể sắp xếp theo tiêu đề, album và thời lượng.
+- Thêm hàng tiêu đề kiểu Spotify cho danh sách bài hát đã tải lên; sắp xếp theo tiêu đề, album, thời lượng, lọc trạng thái công khai/riêng tư và đặt thời lượng sau cột trạng thái.
 - Thêm kiểm tra username khi chỉnh sửa hồ sơ, hiển thị viền và hướng dẫn màu xanh/đỏ theo trạng thái khả dụng.
 
 ### Upload và đồng bộ thẻ nội dung

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Clock3, EllipsisVertical, Globe2, ListChevronsUpDown, LockKeyhole, Music2, Plus, Trash2, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Clock3, EllipsisVertical, Globe2, ListFilter, ListChevronsUpDown, LockKeyhole, Music2, Plus, Trash2, X } from 'lucide-react';
 import { getMyAlbums } from '../../../api/album';
 import { deleteCreatorSong, getCreatorSongs, updateCreatorSong } from '../../../api/song';
 import { uploadImageWithSignature } from '../../../api/cloudinaryService';
@@ -33,6 +33,8 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
     const [songForm, setSongForm] = useState({ title: '', artist: '', albumId: '', isPublic: true });
     const [visibleSongCount, setVisibleSongCount] = useState(4);
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+    const [visibilityFilter, setVisibilityFilter] = useState('all');
+    const [visibilityFilterOpen, setVisibilityFilterOpen] = useState(false);
 
     const loadContent = useCallback(async () => {
         setLoading(true);
@@ -58,6 +60,20 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
         document.addEventListener('pointerdown', closeMenu);
         return () => document.removeEventListener('pointerdown', closeMenu);
     }, [songMenuId]);
+
+    useEffect(() => {
+        if (!visibilityFilterOpen) return undefined;
+        const closeFilter = event => {
+            if (event.type === 'keydown' && event.key === 'Escape') setVisibilityFilterOpen(false);
+            if (event.type === 'pointerdown' && !event.target.closest?.('[data-visibility-filter]')) setVisibilityFilterOpen(false);
+        };
+        document.addEventListener('pointerdown', closeFilter);
+        document.addEventListener('keydown', closeFilter);
+        return () => {
+            document.removeEventListener('pointerdown', closeFilter);
+            document.removeEventListener('keydown', closeFilter);
+        };
+    }, [visibilityFilterOpen]);
 
     const openEditor = song => {
         setEditingSong(song);
@@ -156,6 +172,12 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
             return comparison * direction;
         });
     }, [albums, songs, sortConfig, t]);
+    const filteredSongs = useMemo(() => visibilityFilter === 'all'
+        ? sortedSongs
+        : sortedSongs.filter(song => {
+            const isPublic = song.isPublic ?? (song.is_public !== false);
+            return visibilityFilter === 'public' ? isPublic : !isPublic;
+        }), [sortedSongs, visibilityFilter]);
 
     const toggleSort = key => setSortConfig(current => current.key === key
         ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
@@ -185,25 +207,38 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
                 <span className={styles.indexCell} role="columnheader">#</span>
                 {sortableHeader('title', t('Tiêu đề'), t('Sắp xếp theo tiêu đề'))}
                 {sortableHeader('album', t('Album'), t('Sắp xếp theo album'))}
+                <div className={`${styles.headerCell} ${styles.filterHeaderCell}`} role="columnheader" data-visibility-filter>
+                    <button type="button" className={styles.filterTrigger} data-active={visibilityFilter !== 'all'} aria-label={t('Lọc theo trạng thái')} title={t('Lọc theo trạng thái')} aria-haspopup="menu" aria-expanded={visibilityFilterOpen} onClick={() => setVisibilityFilterOpen(open => !open)}>
+                        <ListFilter size={14} aria-hidden="true" /><span>{t('Trạng thái')}</span><ChevronDown size={13} aria-hidden="true" />
+                    </button>
+                    {visibilityFilterOpen && <div className={styles.visibilityFilterMenu} role="menu" aria-label={t('Lọc theo trạng thái')} data-visibility-filter>
+                        {[
+                            { value: 'all', label: t('Tất cả') },
+                            { value: 'public', label: t('Công khai') },
+                            { value: 'private', label: t('Riêng tư') }
+                        ].map(option => <button key={option.value} type="button" role="menuitemradio" aria-checked={visibilityFilter === option.value} onClick={() => { setVisibilityFilter(option.value); setVisibilityFilterOpen(false); }}>
+                            <span>{option.label}</span>{visibilityFilter === option.value && <Check size={15} aria-hidden="true" />}
+                        </button>)}
+                    </div>}
+                </div>
                 {sortableHeader('duration', <Clock3 size={16} aria-hidden="true" />, t('Sắp xếp theo thời lượng'), true)}
-                <span className={styles.emptyHeader} role="columnheader" aria-label={t('Quyền riêng tư')} />
                 <span className={styles.emptyHeader} role="columnheader" aria-hidden="true" />
             </div>
-            {(isMobileLayout ? sortedSongs.slice(0, visibleSongCount) : sortedSongs).map((song, index) => {
+            {filteredSongs.length ? (isMobileLayout ? filteredSongs.slice(0, visibleSongCount) : filteredSongs).map((song, index) => {
             const isPublic = song.isPublic ?? (song.is_public !== false);
             return <article className={styles.row} role="row" key={song.id}>
                 <span className={styles.indexCell} role="cell">{String(index + 1).padStart(2, '0')}</span>
                 <div className={styles.trackCell} role="cell">
-                    <button type="button" className={styles.coverButton} aria-label={`${t('Phát')}: ${song.title || t('Chưa đặt tên')}`} onClick={() => onPlaySong?.(song, 'creator-content', sortedSongs, index)}>
+                    <button type="button" className={styles.coverButton} aria-label={`${t('Phát')}: ${song.title || t('Chưa đặt tên')}`} onClick={() => onPlaySong?.(song, 'creator-content', filteredSongs, index)}>
                         {song.cover ? <img className={styles.cover} src={song.cover} alt="" loading="lazy" /> : <span className={styles.coverPlaceholder}><Music2 size={20} aria-hidden="true" /></span>}
                     </button>
-                    <button type="button" className={styles.itemCopy} onClick={() => onPlaySong?.(song, 'creator-content', sortedSongs, index)}>
+                    <button type="button" className={styles.itemCopy} onClick={() => onPlaySong?.(song, 'creator-content', filteredSongs, index)}>
                     <strong>{song.title}</strong><small>{song.artist || t('Chưa rõ nghệ sĩ')}<i aria-hidden="true">·</i>{albumTitle(song)}</small>
                     </button>
                 </div>
                 <span className={styles.albumCell} role="cell">{albumTitle(song)}</span>
-                <span className={styles.durationCell} role="cell">{formatDuration(song.duration_seconds ?? song.durationSeconds)}</span>
                 <span className={styles.visibility} role="cell">{isPublic ? <Globe2 size={14} aria-hidden="true" /> : <LockKeyhole size={14} aria-hidden="true" />}{isPublic ? t('Công khai') : t('Riêng tư')}</span>
+                <span className={styles.durationCell} role="cell">{formatDuration(song.duration_seconds ?? song.durationSeconds)}</span>
                 <div className={styles.rowActions} role="cell" data-song-quick-actions>
                     <button type="button" aria-label={t('Tùy chỉnh bài hát')} title={t('Tùy chỉnh')} aria-haspopup="menu" aria-expanded={songMenuId === song.id} onClick={() => setSongMenuId(current => current === song.id ? null : song.id)}><EllipsisVertical size={18} aria-hidden="true" /></button>
                     {songMenuId === song.id && <div className={styles.songQuickMenu} role="menu" data-song-quick-actions>
@@ -213,11 +248,11 @@ const CreatorContentManager = ({ onUpload, onPlaySong, onActionComplete, onConte
                     </div>}
                 </div>
             </article>;
-        })}</div> : <p className={styles.emptyState}>{t('Bạn chưa tải bài hát nào.')}</p>}
+        }) : <div className={styles.filterEmptyRow} role="row"><span className={styles.filterEmptyCell} role="cell">{t('Không có bài hát phù hợp với bộ lọc.')}</span></div>}</div> : <p className={styles.emptyState}>{t('Bạn chưa tải bài hát nào.')}</p>}
 
-        {!loading && isMobileLayout && songs.length > 4 && <div className={styles.sectionToggles}>
+        {!loading && isMobileLayout && filteredSongs.length > 4 && <div className={styles.sectionToggles}>
             {visibleSongCount > 4 && <button type="button" className={styles.showMoreButton} onClick={() => setVisibleSongCount(4)} aria-expanded="false"><ChevronUp size={18} aria-hidden="true" />{t('Thu gọn')}</button>}
-            {visibleSongCount < songs.length && <button type="button" className={styles.showMoreButton} onClick={() => setVisibleSongCount(count => Math.min(count + 10, songs.length))} aria-expanded={visibleSongCount > 4}><ListChevronsUpDown size={18} aria-hidden="true" />{t('Xem thêm')}</button>}
+            {visibleSongCount < filteredSongs.length && <button type="button" className={styles.showMoreButton} onClick={() => setVisibleSongCount(count => Math.min(count + 10, filteredSongs.length))} aria-expanded={visibleSongCount > 4}><ListChevronsUpDown size={18} aria-hidden="true" />{t('Xem thêm')}</button>}
         </div>}
 
         {editingSong && <div className={styles.overlay} onMouseDown={() => !saving && setEditingSong(null)}>
